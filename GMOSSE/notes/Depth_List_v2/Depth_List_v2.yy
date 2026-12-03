@@ -1,5 +1,5 @@
 {
-  "$GMNotes":"v1",
+  "$GMNotes":"v2",
   "%Name":"Depth_List_v2",
   "name":"Depth_List_v2",
   "parent":{

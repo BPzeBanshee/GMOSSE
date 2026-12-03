@@ -1,3 +1,27 @@
+// ==========================================================
+// scr_get_pad_button(gamepad_id)
+// by BPze
+// ==========================================================
+///@desc Gets sane gamepad return values aligned with GM's constants.
+///@param {Real} gamepad_id
+///@returns {real}
+function scr_get_pad_button(gamepad_id)
+	{
+	var buttons = [gp_face1,gp_face2,gp_face3,gp_face4,
+	gp_shoulderl,gp_shoulderr,gp_shoulderlb,gp_shoulderrb,
+	gp_start,gp_select,gp_stickl,gp_stickr,gp_home,
+	gp_touchpadbutton,gp_paddlel,gp_paddler,gp_paddlerb,gp_paddlelb,
+	gp_extra1,gp_extra2,gp_extra3,gp_extra4,gp_extra5,gp_extra6];
+	var result = -1;
+	
+	if !gamepad_is_connected(gamepad_id) return -1;
+	for (var i=0;i<gamepad_button_count(global.joy_id);i++)
+		{
+		if gamepad_button_check(global.joy_id,buttons[i]) result = buttons[i];
+		}
+	return result;
+	}
+
 // ============================================================
 // scr_get_pad_button_name(btn)
 // by EddyMRA
@@ -35,11 +59,12 @@ function scr_get_pad_button_name(btn)
         }
     }
 	
+///@desc Returns an index number based on the project's sprite subimages for showing button glyphs (WIP)
+///@param btn
+///@returns {Real}
 function scr_get_pad_button_spr(btn)
 	{
-	// TODO: console
-	
-	// 
+	// TODO: console button sprite itself, determining xbox/ps4/ninty
 	switch btn
 		{
 		case gp_face1:      return 0;
@@ -62,8 +87,12 @@ function scr_get_pad_button_spr(btn)
 		case gp_paddler:	return 17;
 		case gp_paddlelb:	return 18;
 		case gp_paddlerb:	return 19;
-        default:
-            //if btn < 0 then return "---";
-            return -1;
+		/*case gp_extra1: return 20;
+		case gp_extra2: return 21;
+		case gp_extra3: return 22;
+		case gp_extra4: return 23;
+		case gp_extra5: return 24;
+		case gp_extra6: return 25;*/
+        default: return -1;
         }
 	}

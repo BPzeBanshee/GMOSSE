@@ -12,6 +12,7 @@ tur[0] = noone;
 
 // Definable vars
 speed = 3.75;
+direction = 270;
 
 // Turret position updating
 update_positions = function(){

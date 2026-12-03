@@ -103,14 +103,25 @@ if input > 0 && !hook
 		}
 	if menu == 3
 		{
+		hook = true;
 		with obj_ctrl_input enabled = false;
 		var new_button = -1;
-		for (var i=0;i<gamepad_button_count(global.joy_id);i++)
-			{
-			if gamepad_button_check(global.joy_id,i) new_button = i;
-			}
+		new_button = scr_get_pad_button(global.joy_id);
 		if new_button > -1 
 			{
+			var old_buttons = [global.joy1,global.joy2,global.joy3,global.joy4];
+			for (var i=0;i<array_length(old_buttons);i++)
+				{
+				if new_button == old_buttons[i]
+					{
+					input = 0;
+					msg = scr_get_pad_button_name(old_buttons[i])+" already bound!";
+					alarm[0] = 90;
+					with obj_ctrl_input enabled = true;
+					return 0;
+					}
+				}
+			
 			switch input
 				{
 				case 1: global.joy1 = new_button; break;

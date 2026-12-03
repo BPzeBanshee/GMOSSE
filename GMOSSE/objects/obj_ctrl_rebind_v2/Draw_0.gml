@@ -11,7 +11,7 @@ var cg = 8454016;//make_color_rgb(90,218,90);
 draw_set_alpha(0.75);
 //var s = yview+133;//125 // base position for menu
 //draw_rectangle(xview+25,s-8,xview+215,s+(g*(selection_max+3))+max_h,0);
-draw_rectangle(base_x,base_y-8,base_x+190,base_y+(10*(selection_max+3))+8,false);
+draw_rectangle(base_x,base_y-8,base_x+190,base_y+(10*(selection_max+3))+8+(menu==3?20:0),false);
 draw_set_alpha(1);
 draw_set_color(c_white);
 
@@ -73,28 +73,38 @@ if menu == 2
 if menu == 3
 	{
 	draw_text(left_text,base_y,"GAMEPAD REBIND");
+	//var desc = scr_linebreak(gamepad_get_description(global.joy_id),20,1);
+	//draw_text(left_text,base_y+10,"ID: "+string(global.joy_id)+" ("+desc+")");
 	draw_set_color(cg);
 	
-	draw_text(left_text,base_y+10,"FIRE: ");
-	draw_text(left_text,base_y+20,"BOMB: ");
-	draw_text(left_text,base_y+30,"FOCUS: ");
-	draw_text(left_text,base_y+40,"PAUSE: ");
-	draw_text(left_text,base_y+60,"PREVIOUS MENU");
+	draw_text(left_text,base_y+30,"FIRE: ");
+	draw_text(left_text,base_y+40,"BOMB: ");
+	draw_text(left_text,base_y+50,"FOCUS: ");
+	draw_text(left_text,base_y+60,"PAUSE: ");
+	draw_text(left_text,base_y+80,"PREVIOUS MENU");
 	
-	draw_text(right_text,base_y,	scr_get_pad_button_name(global.joy1));
-	draw_text(right_text,base_y+10,	scr_get_pad_button_name(global.joy2));
-	draw_text(right_text,base_y+20,	scr_get_pad_button_name(global.joy3));
-	draw_text(right_text,base_y+30,	scr_get_pad_button_name(global.joy4));
+	draw_text(right_text,base_y+30,	scr_get_pad_button_name(global.joy1));
+	draw_text(right_text,base_y+40,	scr_get_pad_button_name(global.joy2));
+	draw_text(right_text,base_y+50,	scr_get_pad_button_name(global.joy3));
+	draw_text(right_text,base_y+60,	scr_get_pad_button_name(global.joy4));
 	
 	if msg != "" 
 		{
 		draw_set_color(c_black);
 		draw_set_alpha(0.75);
-		draw_rectangle(base_x,base_y+70,base_x+190,base_y+90+string_height(msg),false);
+		draw_rectangle(base_x,base_y+100,base_x+190,base_y+120+string_height(msg),false);
 		draw_set_alpha(1);
 		draw_set_color(c_white);
-		draw_text(left_text,base_y+80,msg);
+		draw_text(left_text,base_y+110,msg);
 		}
+		
+	scr_draw_vars(global.fnt_little,fa_left,c_white);
+	
+	var desc = gamepad_get_description(global.joy_id) //scr_linebreak(gamepad_get_description(global.joy_id),20,1);
+	draw_text(left_text,base_y+10,"ID: "+string(global.joy_id)+" ("+desc+")");
+	scr_draw_vars(global.fnt_default,fa_left,cg);
 	}
 	
-draw_sprite(spr_shipselect,-1,left_text-16,base_y+15+(10*selection)+(selection==selection_max?10:0));
+var cursor_x = left_text-16;
+var cursor_y = base_y+15+(10*selection)+(selection==selection_max?10:0)+(menu==3?20:0);
+draw_sprite(spr_shipselect,-1,cursor_x,cursor_y);
